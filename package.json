@@ -8,7 +8,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/",
-    "log": "node scripts/log.mjs"
+    "log": "node scripts/log.mjs",
+    "evening": "node scripts/evening.mjs",
+    "states": "node scripts/states.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -18,6 +20,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.6",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
   }
 }
