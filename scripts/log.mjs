@@ -8,6 +8,7 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 import { STATES, validateEntry } from '../src/lib/garden.ts';
+import { renderEntry } from '../src/lib/entries.ts';
 
 const usage = 'Usage: npm run log -- <work|-> "text" [--state <state>] [--waiting "..."] [--no-push]';
 const { values, positionals } = parseArgs({
@@ -36,20 +37,8 @@ const problem = validateEntry({ work, state, waitingOn: values.waiting });
 if (problem) fail(problem);
 if (!text && !state) fail('Say something, or change a State.');
 
-const now = new Date();
-const pad = (n) => String(n).padStart(2, '0');
-const offset = -now.getTimezoneOffset();
-const tz = `${offset >= 0 ? '+' : '-'}${pad(Math.floor(Math.abs(offset) / 60))}:${pad(Math.abs(offset) % 60)}`;
-const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-
-const front = [`date: ${day}T${time}${tz}`];
-if (work) front.push(`work: ${work}`);
-if (state) front.push(`state: ${state}`);
-if (values.waiting) front.push(`waitingOn: ${JSON.stringify(values.waiting)}`);
-
-const file = `src/content/log/${day}-${work ?? 'note'}-${time.replaceAll(':', '')}.md`;
-writeFileSync(file, `---\n${front.join('\n')}\n---\n${text ? `\n${text}\n` : ''}`);
+const { path: file, content } = renderEntry({ work, text, state, waitingOn: values.waiting }, new Date());
+writeFileSync(file, content, { flag: 'wx' });
 console.log(`Wrote ${file}`);
 
 const subject = text.split('\n')[0].slice(0, 60) || `${work} → ${state}`;
