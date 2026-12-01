@@ -9,7 +9,7 @@ npm test         # Garden rules (node:test)
 npm run check    # types + content schemas
 npm run log -- flowsynth "grid pulses now"
 npm run log -- flowsynth --state on-ice --waiting "a free weekend"
-npm run states   # each Work's current State
+npm run states   # next Deipnon, and each Work's current State
 ```
 
 The evening log and the Deipnon run through the `/evening-log` skill (`.claude/skills/evening-log/`), which publishes an approved batch with `npm run evening -- <evening.json>`.
