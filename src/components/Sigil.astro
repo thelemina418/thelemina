@@ -1,0 +1,27 @@
+---
+// Thelemina's sigil: the invoking hexagram of Sol as one stroke, drawn from the centre.
+// Open (the last line stops short of the centre's spark) except where it's too small for the gap to read.
+// `decorative` hides it from assistive tech where the name is already written beside it.
+interface Props { size: number; open?: boolean; decorative?: boolean; class?: string }
+const { size, open = true, decorative = false, class: className } = Astro.props;
+
+// centre → upper-left → foot → upper-right → (through the centre) → lower-left → crown → lower-right → centre
+const TRACE = 'M0,0 L-41.6,-24 L0,48 L41.6,-24 L-41.6,24 L0,-48 L41.6,24';
+// Keep the stroke, the spark and the gap between them legible at small sizes (the viewBox is 120 units wide).
+const unit = 120 / size;
+const stroke = Math.max(2.4, 1.3 * unit);
+const spark = Math.max(3, 1.5 * unit);
+const gap = spark + 1.5 * stroke; // the last line stops this far short of the centre
+const d = open ? `${TRACE} L${(0.866 * gap).toFixed(2)},${(0.5 * gap).toFixed(2)}` : `${TRACE} Z`;
+---
+
+<svg class:list={['sigil', className]} width={size} height={size} viewBox="-60 -60 120 120" {...(decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': 'Thelemina' })}>
+  <path d={d} stroke-width={stroke} />
+  {open && <circle cx="0" cy="0" r={spark} />}
+</svg>
+
+<style>
+  .sigil { display: block; overflow: visible; }
+  path { fill: none; stroke: var(--amber); stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px var(--flame)); }
+  circle { fill: var(--spark); filter: drop-shadow(0 0 4px var(--flame)); }
+</style>
