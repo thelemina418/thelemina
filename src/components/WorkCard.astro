@@ -2,19 +2,32 @@
 import StateBadge from './StateBadge.astro';
 import type { Work } from '../lib/content.ts';
 
-interface Props { work: Work }
-const { work } = Astro.props;
+interface Props { work: Work; showMedium?: boolean }
+const { work, showMedium = false } = Astro.props;
 ---
 
-<li class="work">
+<li class={`work state-${work.current.state}`}>
   <h3><a href={`/works/${work.id}`}>{work.data.title}</a></h3>
-  <p>{work.data.summary}</p>
-  <p class="meta"><StateBadge current={work.current} /> <span class="ui muted">{work.data.medium.join(' · ')}</span></p>
+  <p class="summary">{work.data.summary}</p>
+  <div class="aside">
+    <StateBadge current={work.current} />
+    {showMedium && <span class="ui medium">{work.data.medium.join(' · ')}</span>}
+  </div>
 </li>
 
 <style>
-  .work { padding-block: 1rem; border-bottom: 1px solid var(--line); }
-  h3 { margin: 0 0 0.25rem; font-size: 1.25rem; }
-  h3 a { color: var(--text); text-decoration: none; }
-  p { margin: 0.25rem 0; }
+  .work { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1.25rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+  .work:last-child { border-bottom: 1px solid var(--line); }
+  h3 a, h3 a:visited { color: var(--text); text-decoration: none; }
+  h3 a:hover { color: var(--amber); }
+  .summary { grid-column: 1; margin: 0; color: var(--muted); }
+  .aside { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; text-align: right; }
+  .medium { display: block; color: var(--faint); margin-top: 0.25rem; }
+  /* Fallow Works are set down, not gone: dimmed, still fully legible. */
+  .state-fallow h3 a { color: var(--muted); }
+
+  @media (max-width: 30rem) {
+    .work { grid-template-columns: 1fr; }
+    .aside { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; margin-top: 0.25rem; }
+  }
 </style>

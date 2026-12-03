@@ -17,6 +17,6 @@ const works = (await getGarden())
 
 <Base title={`Garden: ${medium}`}>
   <h1>Garden <span class="muted">/ {medium}</span></h1>
-  <ul class="plain">{works.map((work) => <WorkCard work={work} />)}</ul>
+  <ul class="plain">{works.map((work) => <WorkCard work={work} showMedium />)}</ul>
   <p class="ui"><a href="/garden">← Every Work</a></p>
 </Base>

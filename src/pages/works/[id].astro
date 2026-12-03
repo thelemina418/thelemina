@@ -19,7 +19,7 @@ const { live, source } = work.data.links ?? {};
   <article>
     <h1>{work.data.title}</h1>
     <p class="lede">{work.data.summary}</p>
-    <p class="meta"><StateBadge current={work.current} showSince /> <span class="ui muted">{work.data.medium.join(' · ')} · planted {formatDate(work.data.planted)}</span></p>
+    <p class="meta"><StateBadge current={work.current} showSince /> <span class="ui medium">{work.data.medium.join(' · ')} · planted {formatDate(work.data.planted)}</span></p>
     {(live || source) && (
       <p class="ui links">
         {live && <a href={live}>Open it</a>}
@@ -38,6 +38,9 @@ const { live, source } = work.data.links ?? {};
 </Base>
 
 <style>
-  .lede { font-size: 1.2rem; }
-  .links { display: flex; gap: 1rem; }
+  .lede { font-size: 1.25rem; line-height: 1.5; color: var(--muted); margin: 0 0 1rem; }
+  .meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; margin: 0; }
+  .links { display: flex; gap: 1.25rem; margin: 1.25rem 0 2rem; }
+  .links a { font-size: 0.8125rem; }
+  .medium { color: var(--faint); }
 </style>

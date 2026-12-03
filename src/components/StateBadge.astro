@@ -1,20 +1,37 @@
 ---
+// A State reads by how much light it holds: a spark, a lit ring, a steady flame, frost, embers, violet.
 import { STATE_LABELS } from '../lib/garden.ts';
 import type { WorkState } from '../lib/garden.ts';
 import { formatDate } from '../lib/content.ts';
 
 interface Props { current: WorkState; showSince?: boolean }
 const { current, showSince = false } = Astro.props;
+const filled = current.state === 'living' || current.state === 'finished' || current.state === 'seed' || current.state === 'fallow';
+const r = current.state === 'seed' ? 1.8 : 3.25;
 ---
 
-<span class={`badge ui state-${current.state}`}>
-  {STATE_LABELS[current.state]}{showSince && current.since && <span class="muted"> since {formatDate(current.since)}</span>}
+<span class={`state ui state-${current.state}`}>
+  <svg class="light" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true">
+    <circle cx="4" cy="4" r={r} class:list={[filled ? 'fill' : 'ring']} />
+  </svg>
+  <span class="label">{STATE_LABELS[current.state]}</span>{showSince && current.since && <span class="since"> since {formatDate(current.since)}</span>}
 </span>
-{current.waitingOn && <span class="ui muted waiting"> · waiting on {current.waitingOn}</span>}
+{current.waitingOn && <span class="ui waiting">waiting on {current.waitingOn}</span>}
 
 <style>
-  .badge { border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.6rem; white-space: nowrap; }
-  .state-growing, .state-living { border-color: var(--accent); }
-  .state-finished { border-color: var(--accent-2); }
-  .state-fallow, .state-on-ice { opacity: 0.75; }
+  .state { --c: var(--amber); display: inline-flex; align-items: center; gap: 0.5rem; color: var(--c); letter-spacing: 0.06em; white-space: nowrap; }
+  .label { text-transform: lowercase; }
+  .light { overflow: visible; flex: none; }
+  .fill { fill: var(--c); }
+  .ring { fill: none; stroke: var(--c); stroke-width: 1.4; }
+  .light circle { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c) 70%, transparent)); }
+  .since { color: var(--faint); margin-left: -0.25rem; }
+
+  .state-seed .fill { fill: var(--spark); }
+  .state-on-ice { --c: var(--frost); }
+  .state-fallow { --c: var(--muted); }
+  .state-fallow .light circle { filter: none; opacity: 0.6; }
+  .state-finished { --c: var(--violet); }
+
+  .waiting { display: block; color: var(--frost); margin-top: 0.25rem; }
 </style>

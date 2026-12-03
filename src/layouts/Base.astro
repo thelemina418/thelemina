@@ -1,11 +1,15 @@
 ---
 import '../styles/global.css';
+import Sigil from '../components/Sigil.astro';
+import { lunarLine, lunarTime } from '../lib/moon.ts';
 
 interface Props {
   title?: string;
   description?: string;
+  /** The home page: the crossroads is its navigation, so the site bar steps aside. */
+  threshold?: boolean;
 }
-const { title, description = 'The garden of Thelemina: code, music, writing, and other workings.' } = Astro.props;
+const { title, description = 'The garden of Thelemina: code, music, writing, and other workings.', threshold = false } = Astro.props;
 const fullTitle = title ? `${title} · Thelemina` : 'Thelemina';
 const nav = [
   { href: '/garden', label: 'Garden' },
@@ -13,6 +17,9 @@ const nav = [
   { href: '/about', label: 'About' },
 ];
 const path = Astro.url.pathname;
+
+// Rendered at build time as a fallback; the script below brings it up to the visitor's own night.
+const [phase, next] = lunarLine(lunarTime(new Date())).split(' · ');
 ---
 
 <!doctype html>
@@ -23,31 +30,62 @@ const path = Astro.url.pathname;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title="Thelemina's log" href="/rss.xml" />
     <link rel="canonical" href={new URL(path, Astro.site)} />
   </head>
   <body>
-    <header class="wrap site-header ui">
-      <a class="home" href="/">Thelemina</a>
-      <nav aria-label="Site">
-        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-      </nav>
-    </header>
+    {!threshold && (
+      <header class="wrap site-header">
+        <a class="home" href="/"><Sigil size={26} decorative />Thelemina</a>
+        <nav aria-label="Site">
+          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+      </header>
+    )}
     <main class="wrap">
       <slot />
     </main>
-    <footer class="wrap site-footer ui muted">
-      <a href="/rss.xml">RSS</a>
-      <a href="https://github.com/thelemina418/thelemina">Source</a>
+    <footer class="site-footer ui">
+      <p class="lunar" data-lunar>
+        <span data-phase hidden={!next}>{next ? phase : ''}</span><span data-sep hidden={!next}> · </span><b data-next>{next ?? phase}</b>
+      </p>
+      <p class="links"><a href="/rss.xml">RSS</a><a href="https://github.com/thelemina418/thelemina">Source</a></p>
     </footer>
   </body>
 </html>
 
+<script>
+  import { lunarLine, lunarTime } from '../lib/moon.ts';
+
+  const t = lunarTime(new Date());
+  const [phase, next] = lunarLine(t).split(' · ');
+  const part = (name: string) => document.querySelector<HTMLElement>(`[data-${name}]`);
+  const [phaseEl, sepEl, nextEl] = [part('phase'), part('sep'), part('next')];
+  if (phaseEl && sepEl && nextEl) {
+    phaseEl.hidden = sepEl.hidden = !next;
+    phaseEl.textContent = next ? phase : '';
+    nextEl.textContent = next ?? phase;
+  }
+  if (t.tonight) document.documentElement.dataset.moon = t.tonight === 'deipnon' ? 'new' : 'full';
+</script>
+
 <style>
-  .site-header, .site-footer { display: flex; gap: 1.25rem; align-items: baseline; padding-block: 1.5rem; }
-  .site-header nav { display: flex; gap: 1rem; margin-left: auto; }
-  .site-header a { text-decoration: none; }
-  .home { color: var(--text); letter-spacing: 0.08em; text-transform: lowercase; }
-  [aria-current='page'] { color: var(--text); }
-  .site-footer { border-top: 1px solid var(--line); margin-top: 4rem; }
+  .site-header { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; padding-block: 1.5rem; }
+  .home { display: inline-flex; align-items: center; gap: 0.6rem; font: 1.375rem/1 var(--font-display); color: var(--text); text-decoration: none; }
+  .home:visited { color: var(--text); }
+  .home:hover { color: var(--amber); }
+  .site-header nav { display: flex; gap: 1.25rem; margin-left: auto; }
+  .site-header nav a { font: 1.25rem/1 var(--font-display); color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; }
+  .site-header nav a:hover { color: var(--amber); }
+  .site-header nav a[aria-current='page'] { color: var(--text); border-color: var(--amber); }
+
+  .site-footer { width: min(var(--measure) - 2.5rem, 100% - 2.5rem); margin-inline: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: 4.5rem; padding-block: 1.25rem 2rem; border-top: 1px solid var(--line); color: var(--faint); }
+  .site-footer p { margin: 0; }
+  .lunar { color: var(--muted); }
+  .lunar b { font-weight: 500; color: var(--amber); }
+  .links { display: flex; gap: 1.25rem; }
+  .links a, .links a:visited { color: var(--faint); text-decoration: none; }
+  .links a:hover { color: var(--amber); }
 </style>

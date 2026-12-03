@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T14:43:00+00:00",
+  "title": "Design System: Thelemina",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "oklch(15.7% 0.015 304)",
+        "tonalRamp": [
+          "oklch(15% 0.003 304)",
+          "oklch(25% 0.010 304)",
+          "oklch(35% 0.017 304)",
+          "oklch(48% 0.020 304)",
+          "oklch(60% 0.020 304)",
+          "oklch(72% 0.017 304)",
+          "oklch(84% 0.009 304)",
+          "oklch(95% 0.002 304)"
+        ]
+      },
+      "night-dark-moon": {
+        "role": "neutral",
+        "displayName": "Night, Dark Moon",
+        "canonical": "oklch(12.8% 0.013 305)",
+        "tonalRamp": [
+          "oklch(15% 0.003 305)",
+          "oklch(25% 0.010 305)",
+          "oklch(35% 0.017 305)",
+          "oklch(48% 0.020 305)",
+          "oklch(60% 0.020 305)",
+          "oklch(72% 0.017 305)",
+          "oklch(84% 0.009 305)",
+          "oklch(95% 0.002 305)"
+        ]
+      },
+      "night-full-moon": {
+        "role": "neutral",
+        "displayName": "Night, Full Moon",
+        "canonical": "oklch(19.3% 0.016 296)",
+        "tonalRamp": [
+          "oklch(15% 0.003 296)",
+          "oklch(25% 0.010 296)",
+          "oklch(35% 0.017 296)",
+          "oklch(48% 0.020 296)",
+          "oklch(60% 0.020 296)",
+          "oklch(72% 0.017 296)",
+          "oklch(84% 0.009 296)",
+          "oklch(95% 0.002 296)"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "oklch(92.7% 0.008 37)",
+        "tonalRamp": [
+          "oklch(15% 0.002 37)",
+          "oklch(25% 0.006 37)",
+          "oklch(35% 0.010 37)",
+          "oklch(48% 0.012 37)",
+          "oklch(60% 0.012 37)",
+          "oklch(72% 0.010 37)",
+          "oklch(84% 0.006 37)",
+          "oklch(95% 0.001 37)"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "oklch(69.8% 0.020 318)",
+        "tonalRamp": [
+          "oklch(15% 0.004 318)",
+          "oklch(25% 0.011 318)",
+          "oklch(35% 0.018 318)",
+          "oklch(48% 0.022 318)",
+          "oklch(60% 0.022 318)",
+          "oklch(72% 0.019 318)",
+          "oklch(84% 0.010 318)",
+          "oklch(95% 0.002 318)"
+        ]
+      },
+      "smoke": {
+        "role": "neutral",
+        "displayName": "Smoke",
+        "canonical": "oklch(59.9% 0.023 314)",
+        "tonalRamp": [
+          "oklch(15% 0.004 314)",
+          "oklch(25% 0.012 314)",
+          "oklch(35% 0.020 314)",
+          "oklch(48% 0.024 314)",
+          "oklch(60% 0.024 314)",
+          "oklch(72% 0.021 314)",
+          "oklch(84% 0.011 314)",
+          "oklch(95% 0.002 314)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(27.0% 0.026 309)",
+        "tonalRamp": [
+          "oklch(15% 0.004 309)",
+          "oklch(25% 0.013 309)",
+          "oklch(35% 0.022 309)",
+          "oklch(48% 0.026 309)",
+          "oklch(60% 0.026 309)",
+          "oklch(72% 0.023 309)",
+          "oklch(84% 0.012 309)",
+          "oklch(95% 0.003 309)"
+        ]
+      },
+      "torch-amber": {
+        "role": "primary",
+        "displayName": "Torch Amber",
+        "canonical": "oklch(77.4% 0.116 72)",
+        "tonalRamp": [
+          "oklch(15% 0.022 72)",
+          "oklch(25% 0.065 72)",
+          "oklch(35% 0.108 72)",
+          "oklch(48% 0.130 72)",
+          "oklch(60% 0.130 72)",
+          "oklch(72% 0.113 72)",
+          "oklch(84% 0.061 72)",
+          "oklch(95% 0.013 72)"
+        ]
+      },
+      "spark": {
+        "role": "primary",
+        "displayName": "Spark",
+        "canonical": "oklch(89.6% 0.089 76)",
+        "tonalRamp": [
+          "oklch(15% 0.018 76)",
+          "oklch(25% 0.055 76)",
+          "oklch(35% 0.092 76)",
+          "oklch(48% 0.110 76)",
+          "oklch(60% 0.110 76)",
+          "oklch(72% 0.095 76)",
+          "oklch(84% 0.051 76)",
+          "oklch(95% 0.011 76)"
+        ]
+      },
+      "dark-moon-violet": {
+        "role": "secondary",
+        "displayName": "Dark-Moon Violet",
+        "canonical": "oklch(71.5% 0.106 292)",
+        "tonalRamp": [
+          "oklch(15% 0.022 292)",
+          "oklch(25% 0.065 292)",
+          "oklch(35% 0.108 292)",
+          "oklch(48% 0.130 292)",
+          "oklch(60% 0.130 292)",
+          "oklch(72% 0.113 292)",
+          "oklch(84% 0.061 292)",
+          "oklch(95% 0.013 292)"
+        ]
+      },
+      "frost": {
+        "role": "tertiary",
+        "displayName": "Frost",
+        "canonical": "oklch(75.2% 0.044 232)",
+        "tonalRamp": [
+          "oklch(15% 0.008 232)",
+          "oklch(25% 0.025 232)",
+          "oklch(35% 0.042 232)",
+          "oklch(48% 0.050 232)",
+          "oklch(60% 0.050 232)",
+          "oklch(72% 0.043 232)",
+          "oklch(84% 0.023 232)",
+          "oklch(95% 0.005 232)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper (light)",
+        "canonical": "oklch(94.5% 0.018 81)",
+        "tonalRamp": [
+          "oklch(15% 0.004 81)",
+          "oklch(25% 0.013 81)",
+          "oklch(35% 0.021 81)",
+          "oklch(48% 0.025 81)",
+          "oklch(60% 0.025 81)",
+          "oklch(72% 0.022 81)",
+          "oklch(84% 0.012 81)",
+          "oklch(95% 0.003 81)"
+        ]
+      },
+      "paper-dark-moon": {
+        "role": "neutral",
+        "displayName": "Paper, Dark Moon (light)",
+        "canonical": "oklch(91.8% 0.022 83)",
+        "tonalRamp": [
+          "oklch(15% 0.004 83)",
+          "oklch(25% 0.013 83)",
+          "oklch(35% 0.021 83)",
+          "oklch(48% 0.025 83)",
+          "oklch(60% 0.025 83)",
+          "oklch(72% 0.022 83)",
+          "oklch(84% 0.012 83)",
+          "oklch(95% 0.003 83)"
+        ]
+      },
+      "paper-full-moon": {
+        "role": "neutral",
+        "displayName": "Paper, Full Moon (light)",
+        "canonical": "oklch(97.1% 0.013 87)",
+        "tonalRamp": [
+          "oklch(15% 0.003 87)",
+          "oklch(25% 0.010 87)",
+          "oklch(35% 0.017 87)",
+          "oklch(48% 0.020 87)",
+          "oklch(60% 0.020 87)",
+          "oklch(72% 0.017 87)",
+          "oklch(84% 0.009 87)",
+          "oklch(95% 0.002 87)"
+        ]
+      },
+      "iron-gall": {
+        "role": "neutral",
+        "displayName": "Iron-Gall Ink (light)",
+        "canonical": "oklch(25.8% 0.020 337)",
+        "tonalRamp": [
+          "oklch(15% 0.004 337)",
+          "oklch(25% 0.011 337)",
+          "oklch(35% 0.018 337)",
+          "oklch(48% 0.022 337)",
+          "oklch(60% 0.022 337)",
+          "oklch(72% 0.019 337)",
+          "oklch(84% 0.010 337)",
+          "oklch(95% 0.002 337)"
+        ]
+      },
+      "paper-ash": {
+        "role": "neutral",
+        "displayName": "Ash on Paper (light)",
+        "canonical": "oklch(46.2% 0.021 320)",
+        "tonalRamp": [
+          "oklch(15% 0.004 320)",
+          "oklch(25% 0.011 320)",
+          "oklch(35% 0.018 320)",
+          "oklch(48% 0.022 320)",
+          "oklch(60% 0.022 320)",
+          "oklch(72% 0.019 320)",
+          "oklch(84% 0.010 320)",
+          "oklch(95% 0.002 320)"
+        ]
+      },
+      "paper-smoke": {
+        "role": "neutral",
+        "displayName": "Smoke on Paper (light)",
+        "canonical": "oklch(49.9% 0.021 323)",
+        "tonalRamp": [
+          "oklch(15% 0.004 323)",
+          "oklch(25% 0.011 323)",
+          "oklch(35% 0.018 323)",
+          "oklch(48% 0.022 323)",
+          "oklch(60% 0.022 323)",
+          "oklch(72% 0.019 323)",
+          "oklch(84% 0.010 323)",
+          "oklch(95% 0.002 323)"
+        ]
+      },
+      "paper-hairline": {
+        "role": "neutral",
+        "displayName": "Paper Hairline (light)",
+        "canonical": "oklch(86.5% 0.026 79)",
+        "tonalRamp": [
+          "oklch(15% 0.005 79)",
+          "oklch(25% 0.014 79)",
+          "oklch(35% 0.023 79)",
+          "oklch(48% 0.028 79)",
+          "oklch(60% 0.028 79)",
+          "oklch(72% 0.024 79)",
+          "oklch(84% 0.013 79)",
+          "oklch(95% 0.003 79)"
+        ]
+      },
+      "candle-amber": {
+        "role": "primary",
+        "displayName": "Candle Amber (light)",
+        "canonical": "oklch(48.7% 0.108 61)",
+        "tonalRamp": [
+          "oklch(15% 0.022 61)",
+          "oklch(25% 0.065 61)",
+          "oklch(35% 0.108 61)",
+          "oklch(48% 0.130 61)",
+          "oklch(60% 0.130 61)",
+          "oklch(72% 0.113 61)",
+          "oklch(84% 0.061 61)",
+          "oklch(95% 0.013 61)"
+        ]
+      },
+      "candle-spark": {
+        "role": "primary",
+        "displayName": "Candle Spark (light)",
+        "canonical": "oklch(61.0% 0.132 65)",
+        "tonalRamp": [
+          "oklch(15% 0.023 65)",
+          "oklch(25% 0.070 65)",
+          "oklch(35% 0.117 65)",
+          "oklch(48% 0.140 65)",
+          "oklch(60% 0.140 65)",
+          "oklch(72% 0.121 65)",
+          "oklch(84% 0.065 65)",
+          "oklch(95% 0.014 65)"
+        ]
+      },
+      "paper-violet": {
+        "role": "secondary",
+        "displayName": "Violet Ink (light)",
+        "canonical": "oklch(47.6% 0.145 288)",
+        "tonalRamp": [
+          "oklch(15% 0.025 288)",
+          "oklch(25% 0.075 288)",
+          "oklch(35% 0.125 288)",
+          "oklch(48% 0.150 288)",
+          "oklch(60% 0.150 288)",
+          "oklch(72% 0.130 288)",
+          "oklch(84% 0.070 288)",
+          "oklch(95% 0.015 288)"
+        ]
+      },
+      "paper-frost": {
+        "role": "tertiary",
+        "displayName": "Frost Ink (light)",
+        "canonical": "oklch(47.2% 0.055 232)",
+        "tonalRamp": [
+          "oklch(15% 0.010 232)",
+          "oklch(25% 0.030 232)",
+          "oklch(35% 0.050 232)",
+          "oklch(48% 0.060 232)",
+          "oklch(60% 0.060 232)",
+          "oklch(72% 0.052 232)",
+          "oklch(84% 0.028 232)",
+          "oklch(95% 0.006 232)"
+        ]
+      },
+      "glow": {
+        "role": "primary",
+        "displayName": "Torch Glow",
+        "canonical": "rgba(227, 169, 92, 0.1)",
+        "note": "Translucent light, not a surface. Dark moon: rgba(227, 169, 92, 0.07); full moon: rgba(214, 218, 236, 0.09)."
+      },
+      "flame": {
+        "role": "primary",
+        "displayName": "Flame Halo",
+        "canonical": "rgba(227, 169, 92, 0.6)",
+        "note": "Halo on the sigil. Light mode: rgba(184, 112, 15, 0.35)."
+      },
+      "candle-glow": {
+        "role": "neutral",
+        "displayName": "Candle Glow (light)",
+        "canonical": "rgba(255, 250, 238, 0.85)",
+        "note": "Lighter than the paper. Dark moon: rgba(255, 250, 238, 0.45); full moon: rgba(255, 255, 252, 0.95)."
+      }
+    },
+    "typographyMeta": {
+      "display-threshold": {
+        "displayName": "Threshold Name",
+        "purpose": "\"Thelemina\" under the sigil on the home page only."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles (Garden, a Work's name)."
+      },
+      "road": {
+        "displayName": "Road",
+        "purpose": "The three crossroads links on home."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads and State groups."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Work names in Work rows."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Header name and site nav."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "A Work's summary on its page, in Ash."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text within the 40rem measure, old-style numerals."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Mono, for data and small UI labels: dates, States, Media, lunar time, glosses, onward and footer links."
+      }
+    },
+    "shadows": [
+      {
+        "name": "torch-pool",
+        "value": "radial-gradient(ellipse 60% 26rem at 50% 7rem, var(--glow), transparent 70%)",
+        "purpose": "The light source on every page's ground. Not elevation."
+      },
+      {
+        "name": "flame-halo",
+        "value": "drop-shadow(0 0 3px var(--flame))",
+        "purpose": "Emitted light on the sigil stroke (4px on the spark)."
+      },
+      {
+        "name": "state-light",
+        "value": "drop-shadow(0 0 3px color-mix(in srgb, var(--c) 70%, transparent))",
+        "purpose": "Halo on State dots; Fallow has none and sits at 0.6 opacity."
+      },
+      {
+        "name": "target-glow",
+        "value": "linear-gradient(90deg, var(--glow), transparent)",
+        "purpose": "Lights the targeted Log entry."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Colour and underline transitions on links, 0.3s."
+      },
+      {
+        "name": "duration-link",
+        "value": "0.3s",
+        "purpose": "Link colour and border transitions. Zeroed under prefers-reduced-motion."
+      },
+      {
+        "name": "threshold-motion",
+        "value": "not yet built (Seed Work)",
+        "purpose": "Only at the home threshold; one still frame under prefers-reduced-motion; sound opt-in, never autoplay; reacts to Thelemina's own music, never a visitor's microphone."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rows-stack",
+        "value": "30rem"
+      },
+      {
+        "name": "roads-stack",
+        "value": "34rem"
+      }
+    ],
+    "moonNights": {
+      "attribute": "data-moon on <html>",
+      "new": {
+        "dark": {
+          "bg": "#08060b",
+          "glow": "rgba(227, 169, 92, 0.07)"
+        },
+        "light": {
+          "bg": "#ebe3d4",
+          "glow": "rgba(255, 250, 238, 0.45)"
+        }
+      },
+      "full": {
+        "dark": {
+          "bg": "#15131b",
+          "glow": "rgba(214, 218, 236, 0.09)"
+        },
+        "light": {
+          "bg": "#f9f5ec",
+          "glow": "rgba(255, 255, 252, 0.95)"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-nav-link",
+      "description": "Small open sigil and name left, serif nav right; current page Bone with an Amber underline.",
+      "html": "<div class=\"ds-wrap\"><header class=\"ds-header\"><a class=\"ds-home\" href=\"#\"><svg class=\"ds-sigil\" width=\"26\" height=\"26\" viewBox=\"-60 -60 120 120\" aria-hidden=\"true\"><path d=\"M0,0 L-41.6,-24 L0,48 L41.6,-24 L-41.6,24 L0,-48 L41.6,24 L9.12,5.27\" stroke-width=\"6\"/><circle cx=\"0\" cy=\"0\" r=\"4.6\"/></svg>Thelemina</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Garden</a><a href=\"#\">Log</a><a href=\"#\">About</a></nav></header></div>",
+      "css": ":host{--bg:#0e0b12;--text:#ece5e3;--muted:#a39aa6;--faint:#857c8a;--line:#2a2330;--amber:#e3a95c;--spark:#ffd59a;--violet:#a497e0;--frost:#93b4c6;--glow:rgba(227,169,92,0.1);--flame:rgba(227,169,92,0.6);--font-display:'Instrument Serif','Iowan Old Style',Georgia,serif;--font-body:'Newsreader','Iowan Old Style',Georgia,serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-wrap{background:radial-gradient(ellipse 60% 26rem at 50% 7rem,var(--glow),transparent 70%) no-repeat,var(--bg);padding:0 1.25rem;} .ds-header{display:flex;flex-wrap:wrap;gap:0.75rem 1.5rem;align-items:center;padding-block:1.5rem;} .ds-home{display:inline-flex;align-items:center;gap:0.6rem;font:1.375rem/1 var(--font-display);color:var(--text);text-decoration:none;transition:color 0.3s var(--ease-out);} .ds-home:hover{color:var(--amber);} .ds-nav{display:flex;gap:1.25rem;margin-left:auto;} .ds-nav a{font:1.25rem/1 var(--font-display);color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color 0.3s var(--ease-out);} .ds-nav a:hover{color:var(--amber);} .ds-nav a[aria-current=page]{color:var(--text);border-color:var(--amber);} a:focus-visible{outline:1px solid var(--amber);outline-offset:4px;border-radius:2px;} .ds-sigil{display:block;overflow:visible;} .ds-sigil path{fill:none;stroke:var(--amber);stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px var(--flame));} .ds-sigil circle{fill:var(--spark);filter:drop-shadow(0 0 4px var(--flame));}"
+    },
+    {
+      "name": "Crossroads",
+      "kind": "custom",
+      "refersTo": "road-link",
+      "description": "The home threshold: open sigil, the name, a forking hairline trivium, three serif roads with glosses.",
+      "html": "<div class=\"ds-threshold\"><svg class=\"ds-sigil\" width=\"112\" height=\"112\" viewBox=\"-60 -60 120 120\" aria-hidden=\"true\"><path d=\"M0,0 L-41.6,-24 L0,48 L41.6,-24 L-41.6,24 L0,-48 L41.6,24 L5.80,3.35\" stroke-width=\"2.4\"/><circle cx=\"0\" cy=\"0\" r=\"3\"/></svg><h1 class=\"ds-name\">Thelemina</h1><svg class=\"ds-trivium\" viewBox=\"0 0 640 84\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-torchlit\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"84\"><stop offset=\"0\" style=\"stop-color:var(--amber);stop-opacity:0.75\"/><stop offset=\"1\" style=\"stop-color:var(--line)\"/></linearGradient></defs><path d=\"M320,0 C320,30 107,40 107,84\"/><path d=\"M320,0 L320,84\"/><path d=\"M320,0 C320,30 533,40 533,84\"/></svg><nav class=\"ds-roads\"><div><a href=\"#\">Garden</a><p>every Work, every State</p></div><div><a href=\"#\">Log</a><p>dated notes, newest first</p></div><div><a href=\"#\">About</a><p>who tends this</p></div></nav></div>",
+      "css": ":host{--bg:#0e0b12;--text:#ece5e3;--muted:#a39aa6;--faint:#857c8a;--line:#2a2330;--amber:#e3a95c;--spark:#ffd59a;--violet:#a497e0;--frost:#93b4c6;--glow:rgba(227,169,92,0.1);--flame:rgba(227,169,92,0.6);--font-display:'Instrument Serif','Iowan Old Style',Georgia,serif;--font-body:'Newsreader','Iowan Old Style',Georgia,serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-threshold{text-align:center;padding:3rem 1.25rem 2rem;color:var(--text);background:radial-gradient(ellipse 60% 26rem at 50% 7rem,var(--glow),transparent 70%) no-repeat,var(--bg);} .ds-threshold .ds-sigil{margin:0 auto 1.25rem;} .ds-name{font:400 clamp(3.5rem,13vw,6rem)/0.9 var(--font-display);letter-spacing:-0.01em;margin:0;} .ds-trivium{display:block;width:100%;max-width:640px;height:84px;margin:1.75rem auto 0;} .ds-trivium path{fill:none;stroke:url(#ds-torchlit);stroke-width:1.2;vector-effect:non-scaling-stroke;} .ds-roads{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px;margin:0.6rem auto 0;} .ds-roads a{font:2.125rem/1 var(--font-display);color:var(--text);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color 0.3s var(--ease-out),border-color 0.3s var(--ease-out);} .ds-roads a:hover{color:var(--amber);border-color:var(--amber);} .ds-roads a:focus-visible{outline:1px solid var(--amber);outline-offset:4px;border-radius:2px;} .ds-roads p{margin:0.5rem 0 0;font:0.75rem/1.5 var(--font-mono);letter-spacing:0.02em;color:var(--muted);} .ds-sigil{display:block;overflow:visible;} .ds-sigil path{fill:none;stroke:var(--amber);stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px var(--flame));} .ds-sigil circle{fill:var(--spark);filter:drop-shadow(0 0 4px var(--flame));} @media (max-width:34rem){.ds-trivium{display:none;} .ds-roads{grid-template-columns:1fr;gap:1.5rem;margin-top:2.5rem;}}"
+    },
+    {
+      "name": "State Badge",
+      "kind": "chip",
+      "refersTo": "state-tended",
+      "description": "A State reads by how much light it holds: a dot or ring plus a lowercase mono label.",
+      "html": "<div class=\"ds-states\"><span class=\"ds-state ds-seed\"><svg class=\"ds-light\" width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"1.8\" class=\"ds-fill\"/></svg>seed</span><span class=\"ds-state\"><svg class=\"ds-light\" width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.25\" class=\"ds-ring\"/></svg>growing</span><span class=\"ds-state\"><svg class=\"ds-light\" width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.25\" class=\"ds-fill\"/></svg>living</span><span class=\"ds-state ds-on-ice\"><svg class=\"ds-light\" width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.25\" class=\"ds-ring\"/></svg>on ice</span><span class=\"ds-state ds-fallow\"><svg class=\"ds-light\" width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.25\" class=\"ds-fill\"/></svg>fallow</span><span class=\"ds-state ds-finished\"><svg class=\"ds-light\" width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.25\" class=\"ds-fill\"/></svg>finished</span></div>",
+      "css": ":host{--bg:#0e0b12;--text:#ece5e3;--muted:#a39aa6;--faint:#857c8a;--line:#2a2330;--amber:#e3a95c;--spark:#ffd59a;--violet:#a497e0;--frost:#93b4c6;--glow:rgba(227,169,92,0.1);--flame:rgba(227,169,92,0.6);--font-display:'Instrument Serif','Iowan Old Style',Georgia,serif;--font-body:'Newsreader','Iowan Old Style',Georgia,serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-states{background:var(--bg);padding:1rem;} .ds-state{--c:var(--amber);display:inline-flex;align-items:center;gap:0.5rem;color:var(--c);font:0.75rem/1.5 var(--font-mono);letter-spacing:0.06em;text-transform:lowercase;white-space:nowrap;} .ds-light{overflow:visible;flex:none;} .ds-fill{fill:var(--c);} .ds-ring{fill:none;stroke:var(--c);stroke-width:1.4;} .ds-light circle{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c) 70%,transparent));} .ds-seed .ds-fill{fill:var(--spark);} .ds-on-ice{--c:var(--frost);} .ds-fallow{--c:var(--muted);} .ds-fallow .ds-light circle{filter:none;opacity:0.6;} .ds-finished{--c:var(--violet);} .ds-states{display:flex;flex-direction:column;gap:0.5rem;}"
+    },
+    {
+      "name": "Work Row",
+      "kind": "card",
+      "refersTo": "work-row",
+      "description": "A hairline-ruled list row, not a card: serif title and Ash summary left, State and Medium right.",
+      "html": "<ul class=\"ds-list\"><li class=\"ds-work\"><h3><a href=\"#\">Lem Reader</a></h3><p class=\"ds-summary\">A summary line in Ash.</p><div class=\"ds-aside\"><span class=\"ds-state\"><svg class=\"ds-light\" width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.25\" class=\"ds-fill\"/></svg>living</span><span class=\"ds-medium\">code</span></div></li><li class=\"ds-work ds-fallow-row\"><h3><a href=\"#\">A Fallow Work</a></h3><p class=\"ds-summary\">Set down, not gone.</p><div class=\"ds-aside\"><span class=\"ds-state ds-fallow\"><svg class=\"ds-light\" width=\"8\" height=\"8\" viewBox=\"0 0 8 8\" aria-hidden=\"true\"><circle cx=\"4\" cy=\"4\" r=\"3.25\" class=\"ds-fill\"/></svg>fallow</span><span class=\"ds-medium\">music</span></div></li></ul>",
+      "css": ":host{--bg:#0e0b12;--text:#ece5e3;--muted:#a39aa6;--faint:#857c8a;--line:#2a2330;--amber:#e3a95c;--spark:#ffd59a;--violet:#a497e0;--frost:#93b4c6;--glow:rgba(227,169,92,0.1);--flame:rgba(227,169,92,0.6);--font-display:'Instrument Serif','Iowan Old Style',Georgia,serif;--font-body:'Newsreader','Iowan Old Style',Georgia,serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-list{list-style:none;margin:0;padding:1rem 1.25rem;background:var(--bg);} .ds-work{display:grid;grid-template-columns:1fr auto;gap:0.25rem 1.25rem;padding-block:1rem;border-top:1px solid var(--line);} .ds-work:last-child{border-bottom:1px solid var(--line);} .ds-work h3{margin:0;font:400 1.5rem/1.1 var(--font-display);} .ds-work h3 a{color:var(--text);text-decoration:none;transition:color 0.3s var(--ease-out);} .ds-work h3 a:hover{color:var(--amber);} .ds-work h3 a:focus-visible{outline:1px solid var(--amber);outline-offset:4px;border-radius:2px;} .ds-summary{grid-column:1;margin:0;font:1.0625rem/1.65 var(--font-body);color:var(--muted);} .ds-aside{grid-column:2;grid-row:1/span 2;align-self:center;justify-self:end;text-align:right;} .ds-medium{display:block;margin-top:0.25rem;font:0.75rem/1.5 var(--font-mono);letter-spacing:0.02em;color:var(--faint);} .ds-fallow-row h3 a{color:var(--muted);} .ds-state{--c:var(--amber);display:inline-flex;align-items:center;gap:0.5rem;color:var(--c);font:0.75rem/1.5 var(--font-mono);letter-spacing:0.06em;text-transform:lowercase;white-space:nowrap;} .ds-light{overflow:visible;flex:none;} .ds-fill{fill:var(--c);} .ds-ring{fill:none;stroke:var(--c);stroke-width:1.4;} .ds-light circle{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c) 70%,transparent));} .ds-seed .ds-fill{fill:var(--spark);} .ds-on-ice{--c:var(--frost);} .ds-fallow{--c:var(--muted);} .ds-fallow .ds-light circle{filter:none;opacity:0.6;} .ds-finished{--c:var(--violet);} .ds-states{display:flex;flex-direction:column;gap:0.5rem;}"
+    },
+    {
+      "name": "Log Entry",
+      "kind": "custom",
+      "refersTo": "log-entry",
+      "description": "Mono date column, Work name, an Amber mono State change, then her words in body serif.",
+      "html": "<ul class=\"ds-list\"><li class=\"ds-entry\"><a class=\"ds-when\" href=\"#\">23 Nov 2026</a><div><p class=\"ds-head\"><a class=\"ds-wk\" href=\"#\">FlowSynth</a><span class=\"ds-change\">→ growing</span></p><p class=\"ds-body\">Entry text, in her own words.</p></div></li></ul>",
+      "css": ":host{--bg:#0e0b12;--text:#ece5e3;--muted:#a39aa6;--faint:#857c8a;--line:#2a2330;--amber:#e3a95c;--spark:#ffd59a;--violet:#a497e0;--frost:#93b4c6;--glow:rgba(227,169,92,0.1);--flame:rgba(227,169,92,0.6);--font-display:'Instrument Serif','Iowan Old Style',Georgia,serif;--font-body:'Newsreader','Iowan Old Style',Georgia,serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-list{list-style:none;margin:0;padding:1rem 1.25rem;background:var(--bg);} .ds-entry{display:grid;grid-template-columns:8.5rem 1fr;gap:0.25rem 1rem;padding-block:0.75rem;border-top:1px solid var(--line);align-items:baseline;} .ds-entry:hover{background:linear-gradient(90deg,var(--glow),transparent);} .ds-when{font:0.75rem/1.5 var(--font-mono);letter-spacing:0.02em;color:var(--faint);text-decoration:none;} .ds-when:hover{color:var(--amber);} .ds-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.5rem;margin:0;} .ds-wk{font:1.0625rem/1.65 var(--font-body);color:var(--text);text-decoration:none;} .ds-wk:hover{color:var(--amber);} .ds-change{font:0.75rem/1.5 var(--font-mono);letter-spacing:0.04em;color:var(--amber);} .ds-body{margin:0.25rem 0;font:1.0625rem/1.65 var(--font-body);color:var(--text);} a:focus-visible{outline:1px solid var(--amber);outline-offset:4px;border-radius:2px;}"
+    },
+    {
+      "name": "Inline Link",
+      "kind": "button",
+      "refersTo": "onward-link",
+      "description": "Amber is the way forward; visited roads turn violet; hover returns to Bone.",
+      "html": "<p class=\"ds-prose\">Read the <a href=\"#\">Log</a>, or return to a <a class=\"ds-visited\" href=\"#\">visited Work</a>. <span class=\"ds-onward\"><a href=\"#\">the whole log</a></span></p>",
+      "css": ":host{--bg:#0e0b12;--text:#ece5e3;--muted:#a39aa6;--faint:#857c8a;--line:#2a2330;--amber:#e3a95c;--spark:#ffd59a;--violet:#a497e0;--frost:#93b4c6;--glow:rgba(227,169,92,0.1);--flame:rgba(227,169,92,0.6);--font-display:'Instrument Serif','Iowan Old Style',Georgia,serif;--font-body:'Newsreader','Iowan Old Style',Georgia,serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-prose{margin:0;padding:1rem 1.25rem;background:var(--bg);color:var(--text);font:1.0625rem/1.65 var(--font-body);} .ds-prose a{color:var(--amber);text-decoration-thickness:1px;text-underline-offset:0.22em;transition:color 0.3s var(--ease-out);} .ds-prose a.ds-visited{color:var(--violet);} .ds-prose a:hover{color:var(--text);} .ds-prose a:focus-visible{outline:1px solid var(--amber);outline-offset:4px;border-radius:2px;} .ds-onward{display:block;margin-top:1rem;} .ds-onward a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--amber) 40%,transparent);padding-bottom:2px;} .ds-onward a:hover{border-color:var(--text);}"
+    },
+    {
+      "name": "Lunar Line",
+      "kind": "custom",
+      "refersTo": "lunar-line",
+      "description": "The footer's data line: phase in Ash, the next event in mono 500 Amber, under a hairline.",
+      "html": "<footer class=\"ds-footer\"><p class=\"ds-lunar\">waning crescent · <b>Deipnon in 5 days</b></p></footer>",
+      "css": ":host{--bg:#0e0b12;--text:#ece5e3;--muted:#a39aa6;--faint:#857c8a;--line:#2a2330;--amber:#e3a95c;--spark:#ffd59a;--violet:#a497e0;--frost:#93b4c6;--glow:rgba(227,169,92,0.1);--flame:rgba(227,169,92,0.6);--font-display:'Instrument Serif','Iowan Old Style',Georgia,serif;--font-body:'Newsreader','Iowan Old Style',Georgia,serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--ease-out:cubic-bezier(0.16,1,0.3,1);} .ds-footer{padding:1.25rem 1.25rem 2rem;border-top:1px solid var(--line);background:var(--bg);font:0.75rem/1.5 var(--font-mono);letter-spacing:0.02em;} .ds-lunar{margin:0;color:var(--muted);} .ds-lunar b{font-weight:500;color:var(--amber);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Crossroads at the Dark Moon",
+    "overview": "A warm violet-black night, lit by one torch. Everything that is alive in the Garden holds a little of that light; everything set down holds less. The page is a column of words on darkness, not a set of boxes: hairline rules divide, nothing is carded, nothing floats. Light falls off from the centre top of the page the way torchlight falls off across stone, and the brightest things on any screen are the sigil, a tended Work's State, and the link you are about to take.\n\nThe type is a book, not an interface. Instrument Serif carries every name and heading at a single weight; Newsreader carries reading text with old-style figures; IBM Plex Mono appears only where the site is reporting a fact (a date, a State, a Medium, the moon). The home page is a threshold: the sigil, the name, and three roads out (Garden, Log, About) drawn as a forking path, refusing the hero-bio-card-grid portfolio template.\n\nThe site keeps lunar time visibly. The ground darkens at the dark moon and silvers at the full, set by the footer's lunar script on `<html data-moon>`. Dark is the primary world; light mode is a secondary, candlelit page on warm paper where the glow is lighter than the paper rather than coloured.",
+    "keyCharacteristics": [
+      "One lit colour (amber torchlight), meaning lit or tended.",
+      "Hairline rules, square corners, no cards, no elevation shadows.",
+      "Glow is emitted light (radial torch on the ground, drop-shadow on lit marks), never a lift.",
+      "Serif for words, mono for data and small UI labels.",
+      "The ground shifts with the moon: darker at the Deipnon, silvered at the full."
+    ],
+    "rules": [
+      {
+        "name": "The One Torch Rule",
+        "body": "Amber is the only lit colour and means lit or tended. If a mark is amber, it is either a way forward or something alive. No second warm accent, no amber for ornament.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rare Violet Rule",
+        "body": "Violet appears only on the Finished State and visited links. It is the colour of a road already walked.",
+        "section": "colors"
+      },
+      {
+        "name": "The Moon Ground Rule",
+        "body": "The ground is set by `data-moon` on `<html>`: `new` darkens it and dims the glow, `full` lifts it and silvers the glow. Components never hard-code the ground; they read `--bg` and `--glow`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Candle Rule",
+        "body": "Light mode is secondary: a candlelit page of warm paper and iron-gall ink. The glow is lighter than the paper (`candle-glow`), never an amber tint over it, and the amber darkens to `candle-amber` to stay legible as ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "IBM Plex Mono is for data and small UI labels: dates, States, Media, lunar time, the road glosses, onward links and footer links (it replaces the system sans). Anything a visitor reads as language (names, headings, Work titles, summaries, prose) is serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Instrument Serif is used at 400 only. Hierarchy comes from size and colour, never weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Not Lift Rule",
+        "body": "Glow is something a lit thing gives off, never a shadow that lifts a box. If a halo would be read as elevation, remove it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Amber only for what is lit or tended: links, the sigil, live States, the next lunar event, focus.",
+      "Do keep Violet for the Finished State and visited links only.",
+      "Do set Plex Mono only on data: dates, States, Media, lunar time.",
+      "Do divide with 1px hairline rules and leave everything else open on the ground.",
+      "Do read `--bg` and `--glow` so every component follows the moon nights.",
+      "Do show the sigil open in the header and large on home, closed at favicon size.",
+      "Do give every Medium the same single Work page.",
+      "Do keep light mode a candlelit page: warm paper, iron-gall ink, a glow lighter than the paper.",
+      "Do keep any threshold motion to one still frame under `prefers-reduced-motion`, with sound opt-in."
+    ],
+    "donts": [
+      "Don't add a second lit colour or use Amber as ornament.",
+      "Don't use the sigil as a background, watermark, or pattern. It appears only in the favicon, the header, and large on home.",
+      "Don't use moon icons (or any glyph icons) for States. States are lights.",
+      "Don't build per-Medium Work page templates.",
+      "Don't use cards, rounded containers, or box-shadows.",
+      "Don't bold Instrument Serif or set prose, names or headings in mono.",
+      "Don't autoplay sound, or listen to a visitor's microphone.",
+      "Don't put motion anywhere but the home threshold.",
+      "Don't build the portfolio template: a hero, a bio and a project-card grid."
+    ]
+  }
+}
