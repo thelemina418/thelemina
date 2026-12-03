@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Publish an approved evening (or Deipnon): writes every entry, makes one commit, and pushes.
 //
-//   npm run evening -- <evening.json> [--dry-run] [--no-push]
+//   npm run evening -- <evening.json> [--dry-run] [--no-push] [--date 2026-12-01T21:15]
+//
+// --date backdates the batch to a local date and time, for an evening published late.
 //
 // The JSON is { kind?: "evening" | "deipnon", plant?: Seed[], drafts: Draft[] } (see src/lib/entries.ts).
 // Nothing is written unless the whole batch is valid.
@@ -16,6 +18,7 @@ const { values, positionals } = parseArgs({
   options: {
     'dry-run': { type: 'boolean', default: false },
     'no-push': { type: 'boolean', default: false },
+    date: { type: 'string' },
   },
 });
 const fail = (msg) => {
@@ -24,10 +27,19 @@ const fail = (msg) => {
 };
 
 const [input] = positionals;
-if (!input) fail('Usage: npm run evening -- <evening.json> [--dry-run] [--no-push]');
+if (!input) fail('Usage: npm run evening -- <evening.json> [--dry-run] [--no-push] [--date YYYY-MM-DDTHH:MM]');
 const evening = JSON.parse(readFileSync(input, 'utf8'));
 
-const plan = planEvening(evening, { works: listWorks() }, new Date());
+let now = new Date();
+if (values.date) {
+  // A date and time with no offset is read as local time; a bare date means 9pm that evening.
+  const at = /^\d{4}-\d{2}-\d{2}$/.test(values.date) ? `${values.date}T21:00` : values.date;
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(at)) fail(`--date must look like 2026-12-01 or 2026-12-01T21:15, not ${values.date}.`);
+  now = new Date(at);
+  if (Number.isNaN(now.getTime())) fail(`--date ${values.date} is not a real date.`);
+  if (now > new Date()) fail(`--date ${values.date} is in the future.`);
+}
+const plan = planEvening(evening, { works: listWorks() }, now);
 if (!plan.ok) fail(plan.problems.join('\n'));
 const taken = plan.files.filter((f) => existsSync(f.path)).map((f) => `${f.path} already exists.`);
 if (taken.length) fail(taken.join('\n'));

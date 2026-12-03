@@ -12,7 +12,7 @@ const deipnon = nextDeipnon(now);
 console.log(deipnon === localDay(now) ? 'Today is the Deipnon.' : `Next Deipnon: ${deipnon}.`);
 
 for (const s of gardenStates(listWorks(), readLogFiles())) {
-  const since = s.since ? ` since ${s.since.toISOString().slice(0, 10)}` : '';
+  const since = s.since ? ` since ${localDay(s.since)}` : '';
   const waiting = s.waitingOn ? ` (waiting on ${s.waitingOn})` : '';
   console.log(`${s.work}: ${STATE_LABELS[s.state]}${since}${waiting}`);
 }
