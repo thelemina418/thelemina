@@ -22,7 +22,7 @@ const media = MEDIA.filter((m) => garden.some((w) => w.data.medium.includes(m)))
   {groups.map((g) => (
     <section>
       <h2>{STATE_LABELS[g.state]}</h2>
-      <ul class="plain">{g.works.map((work) => <WorkCard work={work} />)}</ul>
+      <ul class="plain">{g.works.map((work) => <WorkCard work={work} showMedium />)}</ul>
     </section>
   ))}
 </Base>

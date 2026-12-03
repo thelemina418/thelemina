@@ -1,39 +1,90 @@
-/* Placeholder tokens until the design session: dark-first "ritual night". */
+@import './fonts.css';
+
+/* Ritual night: a warm violet-black ground lit by one torch. Amber is the only lit colour and means tended. */
 :root {
   color-scheme: dark light;
-  --bg: #0d0b10;
-  --surface: #16131b;
-  --text: #e9e4ea;
-  --muted: #9c93a3;
-  --line: #2b2532;
-  --accent: #d9a75b; /* torchlight */
-  --accent-2: #9b8cd9; /* dark-moon violet */
-  --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --font-ui: ui-sans-serif, system-ui, sans-serif;
+  --bg: #0e0b12;
+  --text: #ece5e3;
+  --muted: #a39aa6;
+  --faint: #857c8a;
+  --line: #2a2330;
+  --amber: #e3a95c; /* torchlight: lit, tended */
+  --spark: #ffd59a; /* the hottest point of the flame */
+  --violet: #a497e0; /* dark-moon violet: Finished, visited */
+  --frost: #93b4c6; /* On ice */
+  --glow: rgba(227, 169, 92, 0.1);
+  --flame: rgba(227, 169, 92, 0.6);
+
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --measure: 40rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Moon nights, set by the footer's lunar script: darker at the dark moon, silvered at the full. */
+:root[data-moon='new'] { --bg: #08060b; --glow: rgba(227, 169, 92, 0.07); }
+:root[data-moon='full'] { --bg: #15131b; --glow: rgba(214, 218, 236, 0.09); }
+
+/* Light: a candlelit page, warm paper and iron-gall ink. */
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f6f2ec;
-    --surface: #ece6dd;
-    --text: #1d1a20;
-    --muted: #645c69;
-    --line: #d6cec4;
-    --accent: #8a5a12;
-    --accent-2: #5b4aa8;
+    --bg: #f3ece0;
+    --text: #2a2027;
+    --muted: #5e5560;
+    --faint: #695f6a;
+    --line: #dcd1c0;
+    --amber: #8a4f0c;
+    --spark: #b8700f;
+    --violet: #5b4aa8;
+    --frost: #3a6175;
+    --glow: rgba(255, 250, 238, 0.85); /* candlelight brightens the paper at its source */
+    --flame: rgba(184, 112, 15, 0.35);
   }
+  :root[data-moon='new'] { --bg: #ebe3d4; --glow: rgba(255, 250, 238, 0.45); }
+  :root[data-moon='full'] { --bg: #f9f5ec; --glow: rgba(255, 255, 252, 0.95); }
 }
+
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--bg); color: var(--text); }
+html {
+  background: var(--bg);
+  color: var(--text);
+  scrollbar-color: var(--line) var(--bg);
+  caret-color: var(--amber);
+  -webkit-text-size-adjust: 100%;
+}
 body {
   margin: 0;
+  min-height: 100vh;
   font: 1.0625rem/1.65 var(--font-body);
-  background: var(--bg);
+  font-variant-numeric: oldstyle-nums;
+  background: radial-gradient(ellipse 60% 26rem at 50% 7rem, var(--glow), transparent 70%) no-repeat, var(--bg);
 }
-a { color: var(--accent); text-underline-offset: 0.2em; }
+::selection { background: var(--amber); color: var(--bg); }
+
+a { color: var(--amber); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color 0.3s var(--ease-out); }
+a:visited { color: var(--violet); }
 a:hover { color: var(--text); }
-h1, h2, h3 { line-height: 1.2; font-weight: 500; letter-spacing: 0.01em; }
-.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1rem; }
+:focus-visible { outline: 1px solid var(--amber); outline-offset: 4px; border-radius: 2px; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; letter-spacing: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7vw, 4rem); margin: 2.5rem 0 1rem; }
+h2 { font-size: 1.75rem; margin: 3.5rem 0 0.5rem; }
+h3 { font-size: 1.5rem; margin: 0; }
+p { text-wrap: pretty; }
+
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
 .muted { color: var(--muted); }
-.ui { font-family: var(--font-ui); font-size: 0.875rem; }
+/* Mono is for data: dates, States, Media, lunar time. */
+.ui { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.02em; font-variant-numeric: normal; }
 ul.plain { list-style: none; padding: 0; margin: 0; }
+
+/* A quiet mono link to the rest of a list. */
+.onward { margin: 1rem 0 0; }
+.onward a { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--amber) 40%, transparent); padding-bottom: 2px; }
+.onward a:visited { color: var(--amber); }
+.onward a:hover { color: var(--text); border-color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

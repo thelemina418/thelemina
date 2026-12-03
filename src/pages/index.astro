@@ -1,25 +1,80 @@
 ---
 import Base from '../layouts/Base.astro';
+import Sigil from '../components/Sigil.astro';
 import LogItem from '../components/LogItem.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { getGarden, getLog } from '../lib/content.ts';
 
 const [garden, log] = await Promise.all([getGarden(), getLog()]);
 const tended = garden.filter((w) => w.current.state === 'growing' || w.current.state === 'living');
+
+// The crossroads: three roads out from beneath the name.
+const roads = [
+  { href: '/garden', label: 'Garden', gloss: 'every Work, every State' },
+  { href: '/log', label: 'Log', gloss: 'dated notes, newest first' },
+  { href: '/about', label: 'About', gloss: 'who tends this' },
+];
 ---
 
-<Base>
-  <h1>Thelemina</h1>
+<Base threshold>
+  <div class="threshold">
+    <Sigil size={112} class="mark" decorative />
+    <h1>Thelemina</h1>
 
-  <section aria-labelledby="tending">
+    <svg class="trivium" viewBox="0 0 640 84" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="torchlit" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="84">
+          <stop offset="0" style="stop-color: var(--amber); stop-opacity: 0.75" />
+          <stop offset="1" style="stop-color: var(--line)" />
+        </linearGradient>
+      </defs>
+      <path d="M320,0 C320,30 107,40 107,84" />
+      <path d="M320,0 L320,84" />
+      <path d="M320,0 C320,30 533,40 533,84" />
+    </svg>
+
+    <nav class="roads" aria-label="Site">
+      {roads.map((r) => (
+        <div class="road">
+          <a href={r.href}>{r.label}</a>
+          <p class="ui">{r.gloss}</p>
+        </div>
+      ))}
+    </nav>
+  </div>
+
+  <section class="tended" aria-labelledby="tending">
     <h2 id="tending">In the garden</h2>
     <ul class="plain">{tended.map((work) => <WorkCard work={work} />)}</ul>
-    <p class="ui"><a href="/garden">Every Work →</a></p>
+    <p class="onward ui"><a href="/garden">every Work</a></p>
   </section>
 
   <section aria-labelledby="recent">
     <h2 id="recent">Recently</h2>
     <ul class="plain">{log.slice(0, 10).map((entry) => <LogItem entry={entry} />)}</ul>
-    <p class="ui"><a href="/log">The whole log →</a></p>
+    <p class="onward ui"><a href="/log">the whole log</a></p>
   </section>
 </Base>
+
+<style>
+  .threshold { text-align: center; padding-top: clamp(3rem, 9vh, 5rem); }
+  .threshold :global(.mark) { margin: 0 auto 1.25rem; }
+  h1 { font-size: clamp(3.5rem, 13vw, 6rem); line-height: 0.9; margin: 0; letter-spacing: -0.01em; }
+
+  /* Wider than the reading measure: the roads spread past the column. */
+  .trivium { display: block; width: min(640px, 100vw - 2.5rem); height: 84px; margin: 1.75rem 0 0 50%; transform: translateX(-50%); }
+  .trivium path { fill: none; stroke: url(#torchlit); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .roads { display: grid; grid-template-columns: repeat(3, 1fr); width: min(640px, 100vw - 2.5rem); margin: 0.6rem 0 0 50%; transform: translateX(-50%); }
+  .road a, .road a:visited { font: 2.125rem/1 var(--font-display); color: var(--text); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 2px; transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out); }
+  .road a:hover { color: var(--amber); border-color: var(--amber); }
+  .road p { margin: 0.5rem 0 0; color: var(--muted); }
+
+  .tended { margin-top: 5rem; }
+  section h2 { margin-top: 4rem; }
+  .tended h2 { margin-top: 0; }
+
+  @media (max-width: 34rem) {
+    .trivium { display: none; }
+    .roads { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  }
+</style>
