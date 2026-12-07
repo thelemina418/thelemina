@@ -53,6 +53,10 @@ _Avoid_: category, section, type
 A short, dated note: the smallest unit of publishing. Usually attached to a Work, and the default way the site gets updated.
 _Avoid_: post, update, devlog, status
 
+**Activity**:
+The automated, dated record of what happened in the public repositories a Work names: counts and links, never quoted prose. Never in Thelemina's voice, never a Log entry, and never changes a State.
+_Avoid_: update, devlog, progress, Log entry
+
 **Deipnon**:
 The monthly review at the dark moon (Hekate's Supper), where Thelemina walks the Works, moves their States honestly, and publishes one Log entry about it.
 _Avoid_: retro, review, monthly update
