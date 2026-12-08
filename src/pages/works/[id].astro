@@ -42,7 +42,7 @@ const { live, source } = work.data.links ?? {};
   {activity.length > 0 && (
     <section aria-labelledby="activity" aria-describedby="activity-about">
       <h2 id="activity">Activity</h2>
-      <p id="activity-about" class="ui about">{ACTIVITY_EXPLANATION}</p>
+      <p id="activity-about" class="about">{ACTIVITY_EXPLANATION}</p>
       <ul class="plain">{activity.map((record) => <ActivityItem record={record} />)}</ul>
     </section>
   )}
@@ -54,5 +54,5 @@ const { live, source } = work.data.links ?? {};
   .links { display: flex; gap: 1.25rem; margin: 1.25rem 0 2rem; }
   .links a { font-size: 0.8125rem; }
   .medium { color: var(--faint); }
-  .about { color: var(--faint); margin: 0 0 1rem; }
+  .about { color: var(--muted); font-size: 0.9375rem; margin: 0 0 1rem; }
 </style>

@@ -6,7 +6,7 @@ import { formatDay, type ActivityRecord } from '../lib/content.ts';
 
 interface Props { record: ActivityRecord }
 const { record } = Astro.props;
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 ---
 
 <li class="activity ui" id={`activity-${record.data.date}`}>
@@ -17,23 +17,19 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
       const base = `https://github.com/${repo}`;
       return (
         <span class="repo">
-          {[
-            commits > 0 && <a href={`${base}/commits`}>{plural(commits, 'commit')}</a>,
-            pulls.length > 0 && (
+          <span class="list">
+            {commits > 0 && <a href={`${base}/commits`}>{plural(commits, 'commit')}</a>}
+            {pulls.length > 0 && (
               <span>
-                {plural(pulls.length, 'merged PR')}{' '}
-                ({pulls.map((p, i) => <>{i > 0 && ', '}<a href={p.url}>#{p.number}</a></>)})
+                {plural(pulls.length, 'merged PR')} (<span class="list">{pulls.map((p) => <a href={p.url}>#{p.number}</a>)}</span>)
               </span>
-            ),
-            releases.length > 0 && (
+            )}
+            {releases.length > 0 && (
               <span>
-                {releases.length === 1 ? 'release' : 'releases'}{' '}
-                {releases.map((r, i) => <>{i > 0 && ', '}<a href={r.url}>{r.tag}</a></>)}
+                {releases.length === 1 ? 'release' : 'releases'} <span class="list">{releases.map((r) => <a href={r.url}>{r.tag}</a>)}</span>
               </span>
-            ),
-          ]
-            .filter(Boolean)
-            .map((part, i) => <>{i > 0 && ', '}{part}</>)}
+            )}
+          </span>
           {' → '}<a href={base}>{repo.split('/')[1]}</a>
         </span>
       );
@@ -45,6 +41,7 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
   .activity { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.25rem 1rem; padding-block: 0.5rem; border-top: 1px solid var(--line); align-items: baseline; color: var(--faint); }
   .what { margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0; }
   .label::after, .repo:not(:last-child)::after { content: ' · '; white-space: pre; }
+  .list > :not(:last-child)::after { content: ', '; white-space: pre; display: inline-block; }
   .activity a, .activity a:visited { color: inherit; text-decoration-color: var(--line); }
   .activity a:hover { color: var(--amber); text-decoration-color: currentColor; }
 

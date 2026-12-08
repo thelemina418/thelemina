@@ -37,7 +37,9 @@ jobs:
           DATE: ${{ inputs.date }}
         # With no date, the script gathers the previous Central day.
         run: npm run activity -- ${DATE:+--date "$DATE"}
+      # Runs even if one Work failed to gather, so the others' records still land; the job stays red.
       - name: Commit if anything is new
+        if: ${{ !cancelled() && steps.gather.outputs.message != '' }}
         env:
           MESSAGE: ${{ steps.gather.outputs.message }}
         run: |
