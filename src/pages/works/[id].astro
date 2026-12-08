@@ -3,7 +3,9 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import StateBadge from '../../components/StateBadge.astro';
 import LogItem from '../../components/LogItem.astro';
-import { getGarden, getLog, formatDate } from '../../lib/content.ts';
+import ActivityItem from '../../components/ActivityItem.astro';
+import { ACTIVITY_EXPLANATION } from '../../lib/activity-wording.ts';
+import { getActivity, getGarden, getLog, formatDate } from '../../lib/content.ts';
 
 export async function getStaticPaths() {
   return (await getGarden()).map((work) => ({ params: { id: work.id }, props: { work } }));
@@ -12,6 +14,7 @@ export async function getStaticPaths() {
 const { work } = Astro.props;
 const { Content } = await render(work);
 const history = (await getLog()).filter((e) => e.data.work?.id === work.id);
+const activity = await getActivity(work.id);
 const { live, source } = work.data.links ?? {};
 ---
 
@@ -35,6 +38,14 @@ const { live, source } = work.data.links ?? {};
       <ul class="plain">{history.map((entry) => <LogItem entry={entry} showWork={false} />)}</ul>
     </section>
   )}
+
+  {activity.length > 0 && (
+    <section aria-labelledby="activity" aria-describedby="activity-about">
+      <h2 id="activity">Activity</h2>
+      <p id="activity-about" class="ui about">{ACTIVITY_EXPLANATION}</p>
+      <ul class="plain">{activity.map((record) => <ActivityItem record={record} />)}</ul>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -43,4 +54,5 @@ const { live, source } = work.data.links ?? {};
   .links { display: flex; gap: 1.25rem; margin: 1.25rem 0 2rem; }
   .links a { font-size: 0.8125rem; }
   .medium { color: var(--faint); }
+  .about { color: var(--faint); margin: 0 0 1rem; }
 </style>

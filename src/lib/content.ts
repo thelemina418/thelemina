@@ -26,5 +26,17 @@ export async function getGarden(): Promise<Work[]> {
     .sort((a, b) => a.data.title.localeCompare(b.data.title));
 }
 
+export type ActivityRecord = CollectionEntry<'activity'>;
+
+/** A Work's Activity, newest first. Never mixed into the Log or used for State (ADR 0004). */
+export async function getActivity(workId: string): Promise<ActivityRecord[]> {
+  const records = await getCollection('activity', (r) => r.data.work.id === workId);
+  return records.sort((a, b) => b.data.date.localeCompare(a.data.date));
+}
+
 export const formatDate = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+
+/** An Activity day is a calendar date (YYYY-MM-DD), not an instant: format it as written. */
+export const formatDay = (day: string) =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
