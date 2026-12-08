@@ -20,11 +20,11 @@ export interface RepoCounts {
 /** A repo is named `owner/name`. */
 export const REPO_PATTERN = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
 
-/** Every commit the Activity job makes starts with this, so the job never counts its own work. */
-export const ACTIVITY_COMMIT_PREFIX = 'activity: ';
+/** The job's commit message for one day's Activity, so the job never counts its own work. */
+export const activityCommitMessage = (day: string) => `activity: ${day}`;
+const isJobCommit = (message: string) => /^activity: \d{4}-\d{2}-\d{2}$/.test(message.trim());
 
-/** The job's commit message for one day's Activity. */
-export const activityCommitMessage = (day: string) => `${ACTIVITY_COMMIT_PREFIX}${day}`;
+export const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Any `[bot]` login or name, e.g. `dependabot[bot]` or `github-actions[bot]`. */
 export const isBot = (author: string) => /\[bot\]$/i.test(author.trim());
@@ -42,7 +42,7 @@ export const centralDay = (at: Date | string): string => centralFormat.format(ne
 /** The Central day before the one `now` falls on: what the nightly job gathers. */
 export function previousCentralDay(now: Date): string {
   const today = new Date(`${centralDay(now)}T12:00:00Z`);
-  return new Date(today.getTime() - 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  return new Date(today.getTime() - DAY_MS).toISOString().slice(0, 10);
 }
 
 export interface CountOptions {
@@ -60,7 +60,7 @@ export function countDay(raw: RawRepo, day: string, { contentDir }: CountOptions
       (c) =>
         onDay(c.date) &&
         !isBot(c.author) &&
-        !c.message.startsWith(ACTIVITY_COMMIT_PREFIX) &&
+        !isJobCommit(c.message) &&
         !contentOnly(c.files),
     ).length,
     pulls: raw.pulls
@@ -86,6 +86,9 @@ export interface ActivityFile {
 
 export const ACTIVITY_DIR = 'src/content/activity';
 
+/** Where a Work's record for a day lives: one file per Work per day. */
+export const activityPath = (work: string, day: string) => `${ACTIVITY_DIR}/${day}-${work}.json`;
+
 const hasActivity = (r: RepoCounts) => r.commits > 0 || r.pulls.length > 0 || r.releases.length > 0;
 
 /**
@@ -102,7 +105,7 @@ export function activityRecord(work: string, day: string, repos: readonly RepoAc
   }));
   if (!active.length) return null;
   return {
-    path: `${ACTIVITY_DIR}/${day}-${work}.json`,
+    path: activityPath(work, day),
     content: `${JSON.stringify({ date: day, work, repos: active }, null, 2)}\n`,
   };
 }
