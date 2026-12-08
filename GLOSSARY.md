@@ -58,9 +58,9 @@ The automated, dated record of what happened in the public repositories a Work n
 _Avoid_: update, devlog, progress, Log entry
 
 **Deipnon**:
-The monthly review at the dark moon (Hekate's Supper), where Thelemina walks the Works, moves their States honestly, and publishes one Log entry about it.
+The monthly review on the evening of the dark moon (Hekate's Supper), where Thelemina walks the Works, moves their States honestly, and publishes one Log entry about it.
 _Avoid_: retro, review, monthly update
 
-**Evening log**:
-The end-of-day practice of turning what Thelemina chooses to share from her day into Log entries, which she approves before they're published.
-_Avoid_: daily sync, import
+**Tending**:
+The daily practice of turning what Thelemina chooses to share into Log entries, which she approves before they're published. Separate from the Deipnon.
+_Avoid_: evening log, daily sync, import
