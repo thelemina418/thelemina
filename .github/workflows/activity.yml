@@ -1,0 +1,55 @@
+# Gathers yesterday's Activity (Central time) for every Work that lists `repos:` (ADR 0004),
+# and commits only when there is something new.
+name: Activity
+
+on:
+  schedule:
+    # 06:20 UTC is 00:20 CST and 01:20 CDT: a little after midnight Central all year.
+    - cron: '20 6 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Central day to gather, YYYY-MM-DD (blank for yesterday)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity
+  cancel-in-progress: false
+
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Gather Activity
+        id: gather
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATE: ${{ inputs.date }}
+        # With no date, the script gathers the previous Central day.
+        run: npm run activity -- ${DATE:+--date "$DATE"}
+      # Runs even if one Work failed to gather, so the others' records still land; the job stays red.
+      - name: Commit if anything is new
+        if: ${{ !cancelled() && steps.gather.outputs.message != '' }}
+        env:
+          MESSAGE: ${{ steps.gather.outputs.message }}
+        run: |
+          git add src/content/activity
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "$MESSAGE"
+          git pull --rebase
+          git push

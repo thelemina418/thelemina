@@ -2,6 +2,7 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { MEDIA, STATES, validateEntry } from './lib/garden.ts';
+import { REPO_PATTERN } from './lib/activity.ts';
 
 const works = defineCollection({
   loader: glob({ pattern: '*.{md,mdx}', base: './src/content/works' }),
@@ -13,6 +14,8 @@ const works = defineCollection({
     links: z
       .object({ live: z.url().optional(), source: z.url().optional() })
       .optional(),
+    /** Public repos (`owner/name`) whose Activity this Work shows. Separate from links.source (ADR 0004). */
+    repos: z.array(z.string().regex(REPO_PATTERN, 'A repo is written owner/name.')).min(1).optional(),
   }),
 });
 
@@ -32,4 +35,24 @@ const log = defineCollection({
     }),
 });
 
-export const collections = { works, log };
+// Activity is never a Log entry and never changes a State (ADR 0004). Counts and links only:
+// the objects are strict, so a commit message, PR title or release note can't be stored.
+const activity = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/activity' }),
+  schema: z.strictObject({
+    date: z.iso.date(),
+    work: reference('works'),
+    repos: z
+      .array(
+        z.strictObject({
+          repo: z.string().regex(REPO_PATTERN),
+          commits: z.number().int().min(0),
+          pulls: z.array(z.strictObject({ number: z.number().int().positive(), url: z.url() })),
+          releases: z.array(z.strictObject({ tag: z.string().regex(/^\S{1,64}$/, 'A release is its version tag only.'), url: z.url() })),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+export const collections = { works, log, activity };

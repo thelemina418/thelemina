@@ -1,0 +1,51 @@
+---
+// One Work's Activity on one day. Deliberately quieter than a Log entry: all mono, Smoke, smaller,
+// and labelled on every row, because these are gathered facts, not Thelemina's words (ADR 0004).
+import { ACTIVITY_LABEL } from '../lib/activity-wording.ts';
+import { formatDay, type ActivityRecord } from '../lib/content.ts';
+
+interface Props { record: ActivityRecord }
+const { record } = Astro.props;
+const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+---
+
+<li class="activity ui" id={`activity-${record.data.date}`}>
+  <time class="when" datetime={record.data.date}>{formatDay(record.data.date)}</time>
+  <p class="what">
+    <span class="label">{ACTIVITY_LABEL}</span>
+    {record.data.repos.map(({ repo, commits, pulls, releases }) => {
+      const base = `https://github.com/${repo}`;
+      return (
+        <span class="repo">
+          <span class="list">
+            {commits > 0 && <a href={`${base}/commits`}>{plural(commits, 'commit')}</a>}
+            {pulls.length > 0 && (
+              <span>
+                {plural(pulls.length, 'merged PR')} (<span class="list">{pulls.map((p) => <a href={p.url}>#{p.number}</a>)}</span>)
+              </span>
+            )}
+            {releases.length > 0 && (
+              <span>
+                {releases.length === 1 ? 'release' : 'releases'} <span class="list">{releases.map((r) => <a href={r.url}>{r.tag}</a>)}</span>
+              </span>
+            )}
+          </span>
+          {' → '}<a href={base}>{repo.split('/')[1]}</a>
+        </span>
+      );
+    })}
+  </p>
+</li>
+
+<style>
+  .activity { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.25rem 1rem; padding-block: 0.5rem; border-top: 1px solid var(--line); align-items: baseline; color: var(--faint); }
+  .what { margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0; }
+  .label::after, .repo:not(:last-child)::after { content: ' · '; white-space: pre; }
+  .list > :not(:last-child)::after { content: ', '; white-space: pre; display: inline-block; }
+  .activity a, .activity a:visited { color: inherit; text-decoration-color: var(--line); }
+  .activity a:hover { color: var(--amber); text-decoration-color: currentColor; }
+
+  @media (max-width: 30rem) {
+    .activity { grid-template-columns: 1fr; }
+  }
+</style>
