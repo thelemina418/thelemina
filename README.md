@@ -16,3 +16,4 @@ The evening log and the Deipnon run through the `/evening-log` skill (`.claude/s
 
 - **Works**: `src/content/works/<id>.md`. The body is the Work's page.
 - **Log entries**: `src/content/log/*.md`. A `state:` in an entry changes its Work's State (ADR 0002).
+- **Activity**: `src/content/activity/*.json`, written by the daily `Activity` workflow for each Work that lists `repos:` (public `owner/name` repos). Counts and links only, never a Log entry, never a State (ADR 0004). Backfill a day by running the workflow by hand with a date, or locally with `GITHUB_TOKEN=... npm run activity -- --date 2026-12-06`. Its wording lives in `src/lib/activity-wording.ts`.

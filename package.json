@@ -10,7 +10,8 @@
     "test": "node --test tests/",
     "log": "node scripts/log.mjs",
     "evening": "node scripts/evening.mjs",
-    "states": "node scripts/states.mjs"
+    "states": "node scripts/states.mjs",
+    "activity": "node scripts/activity.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
