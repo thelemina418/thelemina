@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-21",
+  "work": "lem-reader",
+  "repos": [
+    {
+      "repo": "thelemina418/lem-reader",
+      "commits": 3,
+      "pulls": [
+        {
+          "number": 268,
+          "url": "https://github.com/thelemina418/lem-reader/pull/268"
+        },
+        {
+          "number": 269,
+          "url": "https://github.com/thelemina418/lem-reader/pull/269"
+        }
+      ],
+      "releases": []
+    }
+  ]
+}
