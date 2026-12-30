@@ -2,7 +2,16 @@
 
 The personal site of Thelemina (thelemina.dev): everything she makes (code, music, writing, video, web art), in plain language, with the content at the centre. Unfinished work is a legitimate, visible state.
 
+For now the site is the **Project page**. The words for Works, States, Posts and the Log describe the personal site that comes later.
+
 ## Language
+
+**Project page**:
+What thelemina.dev is for now: one clean page with a short bio and the Projects that are ready to be shown.
+_Avoid_: portfolio, landing page
+
+**Project**:
+An app or game shown on the Project page because Thelemina says it's ready. On the later personal site, the same thing is a Work.
 
 **Thelemina**:
 The public persona, the name everything is signed with, and the site itself. "Lem" and "Mina" are its short forms. Separate from any legal name and from the professional portfolio.
