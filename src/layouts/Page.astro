@@ -1,0 +1,57 @@
+---
+interface Props { title?: string; noindex?: boolean }
+const { title = 'Thelemina', noindex = false } = Astro.props;
+const description = 'Mindhive, Keepbook and other software by Thelemina.';
+const url = new URL('/', Astro.site);
+const share = new URL('/share.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content="Thelemina" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Thelemina, with screenshots of Mindhive and Keepbook." />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body><slot /></body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: 'Hanken Grotesk';
+    src: url('/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --text: #161616;
+    --muted: #5a5a5a;
+    --line: #dedede;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #131313; --text: #eeeeee; --muted: #a6a6a6; --line: #333333; }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+  body { max-width: 67.5rem; margin: 0 auto; padding: 0 1.25rem; font: 1.0625rem/1.6 'Hanken Grotesk', system-ui, sans-serif; }
+  h1, h2 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  a:hover { color: var(--muted); }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 2px; }
+</style>

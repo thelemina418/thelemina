@@ -6,22 +6,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "test": "node --test tests/",
-    "log": "node scripts/log.mjs",
-    "evening": "node scripts/evening.mjs",
-    "states": "node scripts/states.mjs",
-    "activity": "node scripts/activity.mjs"
+    "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/rss": "^4.0.19",
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.6",
-    "typescript": "^6.0.3",
-    "yaml": "^2.9.1"
+    "typescript": "^6.0.3"
   }
 }

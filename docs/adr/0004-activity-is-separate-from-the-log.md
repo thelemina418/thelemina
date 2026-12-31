@@ -1,5 +1,7 @@
 # Activity is kept apart from the Log, and states facts without quoting
 
+> **Dormant since 2026-12-30.** The site is a simple project page for now, with no Works, States or Log. The code is in the `garden-2026-12` tag, and this decision applies again if they come back.
+
 The Garden shows **Activity**: an automated, daily record of what happened in the repos a Work names. Activity is never a Log entry. It is stored in its own collection, shown only on its Work's page in a section of its own, labelled "Automated" on every row, and kept out of `/log` and the RSS feed. It never changes a State (ADR 0002). Any State a Work's Activity might suggest is shown only to Thelemina, as input to the Evening log or the Deipnon, and never on the site.
 
 Activity gives counts and links ("4 commits, 1 merged PR"), plus release version tags, and never quotes commit messages, PR titles or release notes. Most of that text is written by agents under Thelemina's name, so quoting it would publish words she didn't write.
